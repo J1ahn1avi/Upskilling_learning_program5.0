@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Community Event Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      #welcome {
+        background-color: blue;
+        color: white;
+        text-align: center;
+        padding: 15px;
+      }
+      .highlight {
+        background-color: red;
+        font-weight: bold;
+      }
+      .eventImg {
+        border: 2px solid #333;
+        width: 200px;
+        height: 150px;
+      }
+      td {
+        text-align: center;
+        padding: 10px;
+      }
+      caption {
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+    </style>
+    <script>
+      function validatePhone() {
+        let phone = document.getElementById("phone").value;
+        if (!/^[0-9]{10}$/.test(phone)) {
+          alert("Enter a valid 10-digit phone number");
+        }
+      }
+      function showFee() {
+        let fee = document.getElementById("eventType").value;
+        document.getElementById("feeOutput").value = "Fee: " + fee;
+      }
+      //-----------------------------------------------
+      function confirmSubmit() {
+        document.getElementById("formOutput").value =
+          "Successfully Registered!";
+      }
+      function enlargeImage(img) {
+        img.style.width = "300px";
+      }
+      //------------------------------------------------
+      function countChars() {
+        let text = document.getElementById("feedback").value;
+        document.getElementById("charCount").innerText =
+          "characters: " + text.length;
+      }
+      //------------------------------------------------
+      function videoReady() {
+        document.getElementById("videoMsg").innerText = "Video ready to play!";
+      }
+
+      window.onbeforeunload = function () {
+        return "Are you sure you want to leave? Your data may not be saved.";
+      };
+      //------------------------------------------------
+      function savePreference() {
+        let type = document.getElementById("eventType").value;
+        localStorage.setItem("preferredEvent", type);
+      }
+      function loadPreference() {
+        let type = localStorage.getItem("preferredEvent");
+        if (type) {
+          document.getElementById("eventType").value = type;
+        }
+      }
+      function clearPreferences() {
+        localStorage.clear();
+        sessionStorage.clear();
+        alert("preferences cleared!");
+      }
+      //------------------------------------------------
+      function findEvents() {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            document.getElementById("geoOutput").innerText =
+              "Coordinates " +
+              pos.coords.latitude +
+              ", : " +
+              pos.coords.longitude;
+          },
+          (err) => {
+            document.getElementById("geoOutput").innerText =
+              "Error: " + err.message;
+          },
+          { enableHighAccuracy: true, timeout: 5000 },
+        );
+      }
+    </script>
+  </head>
+  <body onload="loadPreference()">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+      <a href="#help.html" target="_blank">Help</a>
+    </nav>
+
+    <div id="welcome">
+      <h1 id ="mainHeader" >Welcome to the Local Community Event Portal</h1>
+      <p class="highlight">Register early and get discounts!</p>
+    </div>
+    <main>
+      <section id="home">
+        <h2>Home</h2>
+        <h1>Welcome to Community Event Portal</h1>
+      </section>
+
+
+      <section id="events">
+        <h2>Events</h2>
+        <table>
+          <caption>
+            Past Events
+          </caption>
+          <tr>
+            <td>
+              <img
+                src="event1.png"
+                alt="Music Festival"
+                title="Music Festival"
+                class="eventImg"
+              /><br />
+              Music Festival
+            </td>
+            <td>
+              <img
+                src="event2.png"
+                alt="Food Fair"
+                title="Food Fair"
+                class="eventImg"
+              /><br />
+              Food Fair
+            </td>
+            <td>
+              <img
+                src="event3.png"
+                alt="Art Exhibition"
+                title="Art Exhibition"
+                class="eventImg"
+              /><br />
+              Art Exhibition
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img
+                src="event5.png"
+                alt="Community Parade"
+                title="Community Parade"
+                class="eventImg"
+              /><br />
+              Community Parade
+            </td>
+            <td>
+              <img
+                src="event4.png"
+                alt="Cultural Dance"
+                title="Cultural Dance"
+                class="eventImg"
+              /><br />
+              Cultural Dance
+            </td>
+            <td>
+              <img
+                src="event6.png"
+                alt="Sports Day"
+                title="Sports Day"
+                class="eventImg"
+              /><br />
+              Sports Day
+            </td>
+          </tr>
+        </table>
+        <hr />
+
+        <form
+          onsubmit="
+            confirmSubmit();
+            return false;
+          "
+        >
+          <label
+            >Name:
+            <input type="text" placeholder="Enter name" required /></label
+          ><br /><br />
+          <label
+            >Email:
+            <input type="email" placeholder="Enter email" required /></label
+          ><br /><br />
+          <label>Date: <input type="date" required /></label><br /><br />
+          <label
+            >Event Type:
+            <select
+              id="eventType"
+              onchange="showFee()"
+              onclick="savePreference()"
+            >
+              <option value="Free">Community Gathering</option>
+              <option value="100">Music Fest</option>
+              <option value="50">Food Fair</option>
+            </select> </label
+          ><br /><br />
+          <label
+            >Message: <textarea placeholder="Your message"></textarea></label
+          ><br /><br />
+          <label
+            >Phone:
+            <input type="text" id="phone" onblur="validatePhone()" /></label
+          ><br /><br />
+          <button type="submit" class="cta-button" onclick="confirmSubmit()">
+            Register Now
+          </button>
+
+          <output id="formOutput"></output>
+          <output id="feeOutput"></output>
+          <button type="button" onclick="clearPreferences()">
+            Clear Preferences
+          </button>
+        </form>
+      </section>
+      <hr />
+      <section id="contact">
+        <h2>Feedback</h2>
+        <textarea id="feedback" onkeyup="countChars()"></textarea>
+        <p id="charCount">Characters: 0</p>
+        <img src="event1.png" alt="Sample" ondblclick="enlargeImage(this)" />
+      </section>
+      <hr />
+
+      <section>
+        <h2>Event Promo Video</h2>
+        <video src="promo.mp4" controls oncanplay="videoReady()"></video>
+        <p id="videoMsg"></p>
+      </section>
+      <hr />
+
+      <section>
+        <h2>Find Nearby Events</h2>
+        <button onclick="findEvents()">Find Nearby Events</button>
+        <p id="geoOutput"></p>
+      </section>
+    </main>
+    <hr />
+    <footer>
+      <p>&copy; 2026 Local City Council. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
