@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap 5t</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"/>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mt-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MyLogo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav me-auto mb-2 mb-md-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+    
+    <nav class="d-flex flex-column flex-md-row bg-dark p-3">
+        <a href="#" class="nav-link text-white">Home</a>
+        <a href="#" class="nav-link text-white">Events</a>
+        <a href="#" class="nav-link text-white">Contact</a>
+    </nav>
+    <div class="container mt-4">
+  <h2>Tabbed Navigation</h2>
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" href="#">Tab 1</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#">Tab 2</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#">Tab 3</a>
+    </li>
+  </ul>
+
+  <h2 class="mt-4">Pills Navigation</h2>
+  <ul class="nav nav-pills">
+    <li class="nav-item">
+      <a class="nav-link active" href="#">Pill 1</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#">Pill 2</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#">Pill 3</a>
+    </li>
+  </ul>
+</div>
+<div class="container mt-4">
+  <div class="card" style="width: 18rem;">
+    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Profile Image">
+    <div class="card-body">
+      <h5 class="card-title">Jahnavi</h5>
+      <p class="card-text">Aspiring software engineer passionate about front-end development.</p>
+      <a href="#" class="btn btn-primary">View Profile</a>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="d-flex align-items-start">
+    <img src="https://via.placeholder.com/100" class="me-3" alt="Thumbnail">
+    <div>
+      <h5>Media Heading</h5>
+      <p>This is the content aligned next to the image. Perfect for comments, posts, or articles.</p>
+    </div>
+  </div>
+</div>
+<div class="container mt-4">
+  <div class="bg-light m-3 p-2">
+    <h5 class="mt-4">Section with Spacing</h5>
+    <p class="py-5">This section demonstrates margin and padding utilities.</p>
+  </div>
+</div>
+<div class="container mt-5">
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="card p-4">
+        <h3 class="card-title">Basic</h3>
+        <p class="card-text">$10/month</p>
+        <button class="btn btn-outline-primary">Choose Plan</button>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card p-4">
+        <h3 class="card-title">Standard</h3>
+        <p class="card-text">$20/month</p>
+        <button class="btn btn-primary">Choose Plan</button>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card p-4">
+        <h3 class="card-title">Premium</h3>
+        <p class="card-text">$30/month</p>
+        <button class="btn btn-success">Choose Plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="container mt-4">
+        <h1 class="display-1">Display Heading</h1>
+        <p class="lead">This is a lead paragraph — larger and lighter for emphasis.</p>
+        <p class="text-muted">Muted text for secondary information.</p>
+        <p class="fw-bold">Bold text using fw-bold.</p>
+        <p class="fst-italic">Italic text using fst-italic.</p>
+    </div>
+    <div class="container mt-4">
+        <p class="text-uppercase">this text becomes uppercase</p>
+        <p class="text-lowercase">THIS TEXT BECOMES LOWERCASE</p>
+        <p class="text-capitalize">bootstrap typography utilities</p>
+    </div>
+    <div class="container mt-4">
+  <h2>Event Registration</h2>
+  <form>
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="name" class="form-label">Full Name</label>
+      <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email address</label>
+      <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+    </div>
+
+    <!-- Phone with input-group -->
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <div class="input-group">
+            <span class="input-group-text">+91</span>
+                <input type="tel" class="form-control" id="phone" placeholder="9876543210">
+        </div>
+    </div>
+
+    <!-- Checkbox -->
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">
+                    I agree to the terms and conditions
+                </label>
+            </div>
+
+    <!-- Submit -->
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+
+
+    <h1 class="text-primary">Hello Bootstrap!</h1>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4">Column 1</div>
+            <div class="col-12 col-md-6 col-lg-4">Column 2</div>
+            <div class="col-12 col-md-6 col-lg-4">Column 3</div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 bg-light">
+                    <h4>Sidebar</h4>
+                    <p>Links or navigation here</p>
+                </div>
+                <div class="col-md-9">
+                    <h2>Main Content</h2>
+                    <p>This is the content area.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">Col 1</div>
+            <div class="col-sm-3">Col 2</div>
+            <div class="col-sm-3">Col 3</div>
+            <div class="col-sm-3">Col 4</div>
+        </div>
+
+        <div class="container" style="height:200px;">
+            <div class="row justify-content-center align-items-center" style="height:100%;">
+                <div class="col-4 bg-info text-white text-center">
+                    Centered Content
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 order-md-2 bg-warning">
+                    Column 1 (appears second on md+ screens)
+                </div>
+                <div class="col-md-6 order-md-1 bg-success text-white">
+                    Column 2 (appears first on md+ screens)
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+    <h2>Button Styles</h2>
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-secondary">Secondary</button>
+    <button class="btn btn-success">Success</button>
+    <button class="btn btn-danger">Danger</button>
+    <button class="btn btn-warning">Warning</button>
+    <button class="btn btn-info">Info</button>
+    <button class="btn btn-light">Light</button>
+    <button class="btn btn-dark">Dark</button>
+    <button class="btn btn-link">Link</button>
+
+    <hr>
+    <button class="btn btn-outline-primary">Outline Primary</button>
+    <button class="btn btn-outline-secondary">Outline Secondary</button>
+    <button class="btn btn-outline-success">Outline Success</button>
+</div>
+    <div class="container mt-4">
+  <div class="row text-white">
+    <div class="col-md-4 bg-primary p-3">Primary Section</div>
+    <div class="col-md-4 bg-warning p-3 text-dark">Warning Section</div>
+    <div class="col-md-4 bg-success p-3">Success Section</div>
+  </div>
+</div>
+<div class="container mt-4">
+  <div class="bg-dark bg-gradient text-white p-5">
+    <h2>Gradient Section</h2>
+    <p>This uses bg-dark with bg-gradient and white text.</p>
+  </div>
+</div>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-3 d-none d-md-block bg-light p-3">Sidebar (tablet+ only)</div>
+    <div class="col-md-9 col-12 p-3">Main Content</div>
+  </div>
+</div>
+<img src="https://via.placeholder.com/150" 
+     class="border border-primary border-3 rounded-circle" 
+     alt="Profile Image">
+<div class="card shadow-lg rounded-pill p-4 mt-4">
+  <h5 class="card-title">Special Card</h5>
+  <p class="card-text">This card uses shadow-lg and rounded-pill.</p>
+</div>
+
+        
+    </div>
+    <footer class="bg-dark text-white text-center p-3 position-fixed bottom-0 w-100">
+  Fixed Footer Content
+</footer>
+<div class="position-relative d-inline-block mt-4">
+  <img src="https://via.placeholder.com/200" class="img-fluid" alt="Image">
+  <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+    New
+  </span>
+</div>
+
+<footer class="bg-light text-center p-3 mt-4">
+  <i class="bi bi-facebook me-3"></i>
+  <i class="bi bi-twitter me-3"></i>
+  <i class="bi bi-instagram"></i>
+</footer>
+<button class="btn btn-primary"><i class="bi bi-heart"></i></button>
+<button class="btn btn-success"><i class="bi bi-check"></i></button>
+<button class="btn btn-danger"><i class="bi bi-trash"></i></button>
+<!-- Trigger -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Launch Modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Modal Title</h5></div>
+      <div class="modal-body">This is a Bootstrap modal popup.</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accordion mt-4" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+        Accordion Item #1
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show">
+      <div class="accordion-body">Content for item 1.</div>
+    </div>
+  </div>
+</div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+  </body>
+</html>
