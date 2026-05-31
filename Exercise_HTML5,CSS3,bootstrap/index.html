@@ -101,12 +101,19 @@
     </script>
   </head>
   <body onload="loadPreference()">
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#events">Events</a>
-      <a href="#contact">Contact</a>
-      <a href="#help.html" target="_blank">Help</a>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Community Portal</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
+
 
     <div id="welcome">
       <h1 id ="mainHeader" >Welcome to the Local Community Event Portal</h1>
@@ -128,7 +135,7 @@
           <tr>
             <td>
               <img
-                src="event1.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event1.png"
                 alt="Music Festival"
                 title="Music Festival"
                 class="eventImg"
@@ -137,7 +144,7 @@
             </td>
             <td>
               <img
-                src="event2.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event2.png"
                 alt="Food Fair"
                 title="Food Fair"
                 class="eventImg"
@@ -146,7 +153,7 @@
             </td>
             <td>
               <img
-                src="event3.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event3.png"
                 alt="Art Exhibition"
                 title="Art Exhibition"
                 class="eventImg"
@@ -157,7 +164,7 @@
           <tr>
             <td>
               <img
-                src="event5.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event5.png"
                 alt="Community Parade"
                 title="Community Parade"
                 class="eventImg"
@@ -166,7 +173,7 @@
             </td>
             <td>
               <img
-                src="event4.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event4.png"
                 alt="Cultural Dance"
                 title="Cultural Dance"
                 class="eventImg"
@@ -175,7 +182,7 @@
             </td>
             <td>
               <img
-                src="event6.png"
+                src="/Exercise_HTML5,CSS3,bootstrap/images/event6.png"
                 alt="Sports Day"
                 title="Sports Day"
                 class="eventImg"
@@ -186,44 +193,25 @@
         </table>
         <hr />
 
-        <form
-          onsubmit="
-            confirmSubmit();
-            return false;
-          "
-        >
-          <label
-            >Name:
-            <input type="text" placeholder="Enter name" required /></label
-          ><br /><br />
-          <label
-            >Email:
-            <input type="email" placeholder="Enter email" required /></label
-          ><br /><br />
-          <label>Date: <input type="date" required /></label><br /><br />
-          <label
-            >Event Type:
+        <form onsubmit="confirmSubmit(); return false;">
+          <label>Name:<input type="text" placeholder="Enter name" required /></label>
+          <label>Email:
+            <input type="email" placeholder="Enter email" required /></label>
+          <label>Date: <input type="date" required /></label>
+          <label>Event Type:
             <select
               id="eventType"
               onchange="showFee()"
               onclick="savePreference()"
             >
-              <option value="Free">Community Gathering</option>
-              <option value="100">Music Fest</option>
-              <option value="50">Food Fair</option>
-            </select> </label
-          ><br /><br />
-          <label
-            >Message: <textarea placeholder="Your message"></textarea></label
-          ><br /><br />
-          <label
-            >Phone:
-            <input type="text" id="phone" onblur="validatePhone()" /></label
-          ><br /><br />
-          <button type="submit" class="cta-button" onclick="confirmSubmit()">
-            Register Now
-          </button>
-
+            <option value="Free">Community Gathering</option>
+            <option value="100">Music Fest</option>
+            <option value="50">Food Fair</option>
+          </select> </label>
+          <label>Message: <textarea placeholder="Your message"></textarea></label>
+          <label>Phone:<input type="text" id="phone" onblur="validatePhone()" /></label>
+          <button type="submit" class="btn btn-primary">Register Now</button>
+          <button type="button" class="btn btn-outline-secondary">Clear Preferences</button>
           <output id="formOutput"></output>
           <output id="feeOutput"></output>
           <button type="button" onclick="clearPreferences()">
@@ -233,16 +221,19 @@
       </section>
       <hr />
       <section id="contact">
-        <h2>Feedback</h2>
-        <textarea id="feedback" onkeyup="countChars()"></textarea>
-        <p id="charCount">Characters: 0</p>
-        <img src="event1.png" alt="Sample" ondblclick="enlargeImage(this)" />
+        <div class="card mt-4">
+          <div class="card-body">
+            <h5 class="card-title">Feedback</h5>
+            <textarea id="feedback" class="form-control" onkeyup="countChars()"></textarea>
+            <p id="charCount">Characters: 0</p>
+          </div>
+        </div>
       </section>
-      <hr />
+      <hr/>
 
       <section>
         <h2>Event Promo Video</h2>
-        <video src="promo.mp4" controls oncanplay="videoReady()"></video>
+        <video src="/Exercise_HTML5,CSS3,bootstrap/videos/promo.mp4" controls oncanplay="videoReady()"></video>
         <p id="videoMsg"></p>
       </section>
       <hr />
