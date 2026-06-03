@@ -22,3 +22,4 @@ class CustomException{
     }
 
 }
+//run with java -cp . CustomException
